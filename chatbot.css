@@ -1,0 +1,150 @@
+
+#humanity-chatbot {
+  font-family: Arial, sans-serif;
+}
+
+#hc-toggle {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: #087f5b;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #0003;
+  z-index: 9998;
+}
+
+#hc-window {
+  position: fixed;
+  right: 25px;
+  bottom: 100px;
+  width: min(360px, calc(100vw - 30px));
+  height: 490px;
+  background: white;
+  border-radius: 17px;
+  box-shadow: 0 8px 35px #0003;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+#hc-window.hc-hidden {
+  display: none;
+}
+
+.hc-header {
+  background: #087f5b;
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hc-header strong,
+.hc-header small {
+  display: block;
+}
+
+.hc-header small {
+  margin-top: 4px;
+  opacity: .85;
+}
+
+#hc-close {
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+#hc-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #f4f8f6;
+}
+
+.hc-message {
+  max-width: 85%;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  border-radius: 13px;
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hc-bot {
+  background: white;
+  color: #26352f;
+  border: 1px solid #e1e9e4;
+  border-bottom-left-radius: 3px;
+}
+
+.hc-user {
+  background: #087f5b;
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 3px;
+}
+
+.hc-input-area {
+  display: flex;
+  gap: 7px;
+  padding: 12px;
+  border-top: 1px solid #eee;
+}
+
+#hc-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #ccd8d1;
+  border-radius: 9px;
+  outline: none;
+}
+
+#hc-send {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 9px;
+  background: #087f5b;
+  color: white;
+  cursor: pointer;
+}
+
+#hc-send:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.hc-note {
+  padding: 7px;
+  font-size: 10px;
+  text-align: center;
+  color: #66736c;
+  background: white;
+}
+
+@media (max-width: 480px) {
+  #hc-window {
+    right: 10px;
+    bottom: 85px;
+    width: calc(100vw - 20px);
+    height: min(490px, 70vh);
+  }
+
+  #hc-toggle {
+    right: 15px;
+    bottom: 15px;
+  }
+}

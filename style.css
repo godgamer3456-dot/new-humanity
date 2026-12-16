@@ -1,0 +1,655 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #126b56;
+    --dark: #103f35;
+    --orange: #f4a62a;
+    --background: #f4f7f5;
+    --white: #ffffff;
+    --text: #182b27;
+    --muted: #71827b;
+    --border: #e4ece8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    background: var(--green);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--dark);
+    transform: translateY(-1px);
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: white;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+
+.login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+}
+
+.login-left {
+    background: linear-gradient(140deg, #103f35, #168064);
+    color: white;
+    padding: 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo, .brand {
+    font: 800 24px Manrope;
+    color: white;
+}
+
+.login-left h1 {
+    font: 800 43px Manrope;
+    line-height: 1.2;
+    margin-top: 50px;
+}
+
+.login-left p {
+    line-height: 1.8;
+    max-width: 450px;
+    color: #d4e9e0;
+}
+
+.login-left h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 35px;
+}
+
+.login-right {
+    display: grid;
+    place-items: center;
+    padding: 25px;
+}
+
+.login-box {
+    width: min(400px, 100%);
+}
+
+.login-box h2 {
+    font: 800 30px Manrope;
+}
+
+.login-box p {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.login-box small {
+    display: block;
+    color: var(--muted);
+    margin-top: 18px;
+    line-height: 1.5;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 250px;
+    background: var(--dark);
+    color: white;
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 21px;
+}
+
+.side-caption {
+    font-size: 10px;
+    color: #9fc7b9;
+    letter-spacing: 2px;
+    margin: 5px 0 30px;
+}
+
+.sidebar nav button {
+    width: 100%;
+    background: transparent;
+    color: #d7e8e1;
+    text-align: left;
+    margin: 3px 0;
+    padding: 13px;
+    font-size: 13px;
+}
+
+.sidebar nav button:hover {
+    background: #1d5b4c;
+}
+
+.logout {
+    margin-top: auto;
+    background: #d9534f;
+}
+
+/* MAIN */
+
+.main-content {
+    margin-left: 250px;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.topbar h2 {
+    font: 800 19px Manrope;
+}
+
+#roleDisplay {
+    color: var(--green);
+    background: #e9f6f1;
+    border-radius: 30px;
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#userDisplay {
+    margin-left: 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.page {
+    display: none;
+    padding: 30px;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font: 800 27px Manrope;
+    margin: 0 0 6px;
+}
+
+.welcome p {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* DASHBOARD */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.stat-card, .panel {
+    background: white;
+    padding: 21px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 25px rgba(20,65,52,.05);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    font: 800 29px Manrope;
+    margin: 12px 0 0;
+    color: var(--green);
+}
+
+.panel {
+    margin-bottom: 20px;
+}
+
+.panel h2, .panel h3 {
+    font-family: Manrope;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.quick-actions button {
+    background: #f3faf6;
+    color: var(--green);
+    border: 1px solid var(--border);
+    min-height: 95px;
+    line-height: 1.8;
+}
+
+.quick-actions button:hover {
+    background: #e2f3e9;
+}
+
+/* FORMS */
+
+.form-panel {
+    max-width: 850px;
+}
+
+.form-panel form {
+    margin-top: 25px;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-weight: 500;
+    margin: 12px 0;
+}
+
+.consent input {
+    width: auto;
+    margin: 2px 0;
+}
+
+.notice {
+    background: #fff5df;
+    border: 1px solid #f0dcae;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    background: white;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-size: 12px;
+}
+
+th {
+    background: #f5f9f7;
+    color: var(--muted);
+}
+
+/* PARTNERS */
+
+.partner-card {
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.partner-card h3 {
+    color: var(--green);
+}
+
+.partner-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* TRACKING */
+
+.timeline {
+    border-left: 3px solid #dcece5;
+    margin: 25px 0 10px 10px;
+    padding-left: 20px;
+}
+
+.timeline-item {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 3px;
+    width: 11px;
+    height: 11px;
+    background: var(--green);
+    border-radius: 50%;
+}
+
+.timeline-item h4 {
+    margin: 0;
+    font-size: 13px;
+}
+
+.timeline-item p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-left {
+        padding: 35px 25px;
+    }
+
+    .login-left h1 {
+        font-size: 32px;
+        margin-top: 25px;
+    }
+
+    .sidebar {
+        width: 72px;
+        padding: 15px 7px;
+    }
+
+    .brand {
+        font-size: 12px;
+        writing-mode: vertical-rl;
+    }
+
+    .side-caption {
+        display: none;
+    }
+
+    .sidebar nav button {
+        font-size: 10px;
+        padding: 12px 5px;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .logout {
+        font-size: 10px;
+        padding: 10px 3px;
+    }
+
+    .main-content {
+        margin-left: 72px;
+    }
+
+    .page {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .topbar h2 {
+        font-size: 15px;
+    }
+
+    #userDisplay {
+        display: none;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
+
+#chatToggle {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 25px;
+    z-index: 30;
+    box-shadow: 0 5px 20px #0003;
+}
+
+#chatWindow {
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    width: 340px;
+    height: 440px;
+    background: white;
+    border-radius: 17px;
+    box-shadow: 0 10px 40px #0003;
+    z-index: 30;
+    overflow: hidden;
+}
+
+#chatWindow.hidden,
+.sosModal.hidden {
+    display: none;
+}
+
+.chatHeader {
+    background: #103f35;
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chatHeader small {
+    display: block;
+    margin-top: 5px;
+    color: #cce5d9;
+}
+
+.chatHeader button {
+    background: transparent;
+}
+
+#chatMessages {
+    height: 320px;
+    overflow-y: auto;
+    padding: 13px;
+}
+
+.botMessage, .userMessage {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    font-size: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.botMessage {
+    background: #e9f6f1;
+}
+
+.userMessage {
+    background: #126b56;
+    color: white;
+    margin-left: auto;
+}
+
+.chatInput {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+}
+
+.chatInput input {
+    margin: 0;
+}
+
+#sosButton {
+    position: fixed;
+    right: 25px;
+    bottom: 100px;
+    background: #d92332;
+    color: white;
+    border-radius: 30px;
+    font-size: 15px;
+    padding: 14px 22px;
+    z-index: 29;
+}
+
+.sosModal {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+}
+
+.sosCard {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    width: min(440px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.sosCard h2 {
+    color: #d92332;
+}
+
+.sosCard label {
+    margin-top: 12px;
+}
+
+.closeSOS {
+    float: right;
+    background: #eee;
+    color: #333;
+}
+
+.sosConfirm {
+    width: 100%;
+    background: #d92332;
+    margin-top: 15px;
+}
+
+.call112 {
+    width: 100%;
+    background: #126b56;
+    margin-top: 10px;
+}
+
+@media(max-width: 500px) {
+    #chatWindow {
+        right: 10px;
+        width: calc(100% - 20px);
+    }
+}

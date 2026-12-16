@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUMANITY | Smart Rescue Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/chatbot.css">
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="login-page">
+    <div class="login-left">
+        <div class="logo">♥ HUMANITY</div>
+        <h1>Every Life Matters.<br>Every Rescue Counts.</h1>
+        <p>A smart rescue and rehabilitation network connecting people, volunteers, NGOs and professional care partners.</p>
+        <h3>REPORT • RESPOND • RESCUE • REHABILITATE</h3>
+    </div>
+
+    <div class="login-right">
+        <div class="login-box">
+            <h2>Welcome Back</h2>
+            <p>Access your HUMANITY account</p>
+
+            <label>Your Name</label>
+            <input type="text" id="username" placeholder="Enter your name">
+
+            <label>Select Role</label>
+            <select id="userRole">
+                <option value="Citizen">Citizen / Reporter</option>
+                <option value="Volunteer">Rescue Volunteer</option>
+                <option value="Partner">NGO / Hospital / Veterinary Partner</option>
+                <option value="Admin">Government / District Admin</option>
+            </select>
+
+            <button onclick="login()">LOGIN →</button>
+            <small>Demonstration login only. Production authentication requires a secure backend.</small>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="hidden">
+
+    <aside class="sidebar">
+        <div class="brand">♥ HUMANITY</div>
+        <p class="side-caption">SMART RESCUE NETWORK</p>
+
+        <nav>
+            <button onclick="showPage('dashboard')">▦ Dashboard</button>
+            <button onclick="showPage('report')">＋ Report an Issue</button>
+            <button onclick="showPage('cases')">◎ Rescue Cases</button>
+            <button onclick="showPage('tracking')">⌖ Track Rescue</button>
+            <button onclick="showPage('rehab')">✚ Rehabilitation</button>
+            <button onclick="showPage('credits')">★ Humanity Credits</button>
+            <button onclick="showPage('partners')">♧ Partners</button>
+            <button onclick="showPage('analytics')">▤ Analytics</button>
+            <button onclick="showPage('notifications')">♢ Notifications</button>
+        </nav>
+
+        <button class="logout" onclick="logout()">Logout</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2 id="pageHeading">Dashboard</h2>
+            <div>
+                <span id="roleDisplay"></span>
+                <span id="userDisplay"></span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <div class="welcome">
+                <div>
+                    <h1 id="welcomeMessage">Welcome to HUMANITY</h1>
+                    <p>Every action can make a difference.</p>
+                </div>
+                <button onclick="showPage('report')">＋ Report an Issue</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Reports</span>
+                    <h2 id="totalReports">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Active Cases</span>
+                    <h2 id="activeCases">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Rescue Outcomes</span>
+                    <h2 id="completedCases">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Your Credits</span>
+                    <h2 id="totalCredits">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Quick Actions</h3>
+                <div class="quick-actions">
+                    <button onclick="showPage('report')">📸<br>Report Animal Rescue</button>
+                    <button onclick="showPage('report')">🧑<br>Human Welfare Help</button>
+                    <button onclick="showPage('cases')">🛟<br>View Rescue Cases</button>
+                    <button onclick="showPage('tracking')">📍<br>Track My Report</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Rescue Activities</h3>
+                <div id="recentCases"></div>
+            </div>
+        </section>
+
+        <!-- REPORT -->
+        <section id="report" class="page">
+            <div class="panel form-panel">
+                <h2>Report an Issue</h2>
+                <p>Provide accurate information to coordinate assistance.</p>
+
+                <form id="reportForm">
+                    <label>Issue Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option>Animal Welfare</option>
+                        <option>Human Welfare</option>
+                        <option>Community Assistance</option>
+                    </select>
+
+                    <label>Priority</label>
+                    <select id="priority">
+                        <option>Normal</option>
+                        <option>High</option>
+                        <option>Urgent</option>
+                    </select>
+
+                    <label>Issue Title</label>
+                    <input id="issueTitle" required placeholder="Enter issue title">
+
+                    <label>Description</label>
+                    <textarea id="description" required placeholder="Explain the situation"></textarea>
+
+                    <label>Location / Landmark</label>
+                    <input id="location" required placeholder="Enter location">
+
+                    <label>Contact Number (Optional)</label>
+                    <input id="contact" type="tel" placeholder="Contact number">
+
+                    <label>Upload Image</label>
+                    <input id="photo" type="file" accept="image/*">
+
+                    <label class="consent">
+                        <input type="checkbox" id="consent" required>
+                        I confirm that the information is accurate and consent to its use for coordinating assistance.
+                    </label>
+
+                    <div class="notice">
+                        For immediate danger or life-threatening emergencies in India, contact 112 directly. This application does not dispatch emergency services.
+                    </div>
+
+                    <button type="submit">SUBMIT RESCUE REPORT →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CASE MANAGEMENT -->
+        <section id="cases" class="page">
+            <div class="panel">
+                <h2>Rescue Case Management</h2>
+                <input id="searchCase" placeholder="Search case ID or issue..." oninput="renderCases()">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rescue ID</th>
+                                <th>Issue</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="caseTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRACKING -->
+        <section id="tracking" class="page">
+            <div class="panel">
+                <h2>Track Rescue</h2>
+                <label>Enter Rescue ID</label>
+                <input id="trackingId" placeholder="HUM-20261216-12345">
+                <button onclick="trackRescue()">TRACK CASE</button>
+                <div id="trackingResult"></div>
+            </div>
+        </section>
+
+        <!-- REHABILITATION -->
+        <section id="rehab" class="page">
+            <div class="panel">
+                <h2>Rehabilitation Management</h2>
+                <p>Monitor the recovery and long-term support of rescued cases.</p>
+
+                <label>Select Case</label>
+                <select id="rehabCase"></select>
+
+                <label>Rehabilitation Activity</label>
+                <select id="rehabType">
+                    <option>Treatment / Support Initiated</option>
+                    <option>Medical Review / Vaccination</option>
+                    <option>Shelter / Safe Placement</option>
+                    <option>Recovery Follow-up</option>
+                    <option>Adoption / Family Referral</option>
+                    <option>Further Assistance Required</option>
+                </select>
+
+                <label>Update Details</label>
+                <textarea id="rehabNotes" placeholder="Enter rehabilitation details"></textarea>
+
+                <button onclick="addRehab()">SAVE REHABILITATION UPDATE</button>
+                <div id="rehabHistory"></div>
+            </div>
+        </section>
+
+        <!-- CREDITS -->
+        <section id="credits" class="page">
+            <div class="panel">
+                <h2>Humanity Credits ★</h2>
+                <h1 id="creditBalance">0 Points</h1>
+                <p>Credits recognise verified contributions. They are not money or cash rewards.</p>
+                <div id="creditHistory"></div>
+            </div>
+        </section>
+
+        <!-- PARTNERS -->
+        <section id="partners" class="page">
+            <div class="panel">
+                <h2>Partners & Volunteers</h2>
+                <p>Demonstration directory. Real partners must be independently verified.</p>
+                <div class="partner-card">
+                    <h3>🛟 Rescue Volunteers</h3>
+                    <p>Assist with eligible rescue coordination and updates.</p>
+                </div>
+                <div class="partner-card">
+                    <h3>🏥 Hospital / Veterinary Partners</h3>
+                    <p>Professional care and handover coordination.</p>
+                </div>
+                <div class="partner-card">
+                    <h3>🏢 NGO / Shelter Partners</h3>
+                    <p>Rehabilitation, shelter and community support.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="page">
+            <div class="panel">
+                <h2>District Analytics</h2>
+                <div id="analyticsContent"></div>
+                <button onclick="exportCSV()">DOWNLOAD CASE REPORT CSV</button>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section id="notifications" class="page">
+            <div class="panel">
+                <h2>Notifications</h2>
+                <div id="notificationList"></div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+
+<!-- HUMANITY AI ASSISTANT -->
+<div id="chatWidget">
+    <button id="chatToggle" onclick="toggleChat()">🤖</button>
+
+    <div id="chatWindow" class="hidden">
+        <div class="chatHeader">
+            <div>
+                <strong>HUMANITY AI Assistant</strong>
+                <small>How can I help you?</small>
+            </div>
+            <button onclick="toggleChat()">✕</button>
+        </div>
+
+        <div id="chatMessages">
+            <div class="botMessage">
+                Hello! Welcome to HUMANITY.
+                How can I help you today?
+            </div>
+        </div>
+
+        <div class="chatInput">
+            <input id="chatInput"
+                   placeholder="Ask something..."
+                   onkeydown="if(event.key==='Enter') sendChat()">
+
+            <button onclick="sendChat()">➤</button>
+        </div>
+    </div>
+</div>
+
+<!-- SOS EMERGENCY -->
+<button id="sosButton" onclick="openSOS()">
+    🆘 SOS
+</button>
+
+<div id="sosModal" class="hidden sosModal">
+    <div class="sosCard">
+        <button class="closeSOS" onclick="closeSOS()">✕</button>
+
+        <h2>🆘 Emergency SOS</h2>
+        <p>Request emergency assistance and alert your registered contacts.</p>
+
+        <label>Emergency type</label>
+        <select id="sosType">
+            <option>Medical Emergency</option>
+            <option>Animal Emergency</option>
+            <option>Accident</option>
+            <option>Personal Safety</option>
+            <option>Other Emergency</option>
+        </select>
+
+        <label>Emergency description</label>
+        <textarea id="sosDescription"
+                  placeholder="Describe the emergency"></textarea>
+
+        <label>Family emergency contact</label>
+        <input id="familyContact"
+               type="tel"
+               placeholder="Enter contact number">
+
+        <label>
+            <input type="checkbox" id="sosConsent">
+            I confirm that I want to share my emergency details and location.
+        </label>
+
+        <button onclick="sendSOS()" class="sosConfirm">
+            SEND SOS ALERT
+        </button>
+
+        <button onclick="call112()" class="call112">
+            CALL INDIA EMERGENCY 112
+        </button>
+
+        <p id="sosStatus"></p>
+    </div>
+</div>
+
+<div id="humanity-chatbot">
+  <button id="hc-toggle" aria-label="Open HUMANITY AI assistant">
+    💬
+  </button>
+
+  <section id="hc-window" class="hc-hidden">
+    <header class="hc-header">
+      <div>
+        <strong>HUMANITY AI</strong>
+        <small>Rescue & Support Assistant</small>
+      </div>
+      <button id="hc-close" aria-label="Close chatbot">×</button>
+    </header>
+
+    <div id="hc-messages" aria-live="polite">
+      <div class="hc-message hc-bot">
+        Hello! Welcome to HUMANITY. How can I help you?
+        வணக்கம்! உங்களுக்கு எப்படி உதவலாம்?
+      </div>
+    </div>
+
+    <div class="hc-input-area">
+      <input
+        id="hc-input"
+        type="text"
+        maxlength="2000"
+        placeholder="Ask HUMANITY AI..."
+        autocomplete="off"
+      />
+      <button id="hc-send">Send</button>
+    </div>
+
+    <div class="hc-note">
+      AI assistance only. For immediate danger in India, call 112.
+    </div>
+  </section>
+</div>
+
+<script src="/chatbot.js" defer></script>
+<div id="humanity-chatbot">
+  <!-- Copy the complete chatbot widget markup
+       from chatbot.html here -->
+</div>
+<script src="/chatbot.js" defer></script>
+</body>
+</html>
